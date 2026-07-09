@@ -17,6 +17,8 @@ import com.job_portal.utils.IndustryEnum;
 import com.job_portal.utils.JobStatus;
 import com.job_portal.utils.JobType;
 
+import jakarta.transaction.Transactional;
+
 @Service
 public class JobService {
 
@@ -65,6 +67,7 @@ public class JobService {
      * Input - job type , company name
      */
 
+    @Transactional
     public boolean deleteJobByJobtypeAndCompanyName(JobType jobType, String companyName) {
 
         int affectedRow = jobRepository.deleteByCompany_NameAndJobType(companyName, jobType);

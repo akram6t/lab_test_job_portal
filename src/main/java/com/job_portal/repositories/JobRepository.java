@@ -13,6 +13,7 @@ import com.job_portal.utils.JobType;
 public interface JobRepository extends JpaRepository<Job, Integer> {
     List<Job> findByLocation(String location);
 
+
     int deleteByCompany_NameAndJobType(String companyName, JobType jobType);
 
     /*
